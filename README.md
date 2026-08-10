@@ -175,10 +175,4 @@ This boundary is preserved throughout the analysis to avoid unsupported conclusi
 - [Sigma detection rules](03_Detection/)
 - [Incident Response Report](05_Report/incident_report.pdf)
 
-## Interview Summary (FR)
 
-> J'ai réalisé un laboratoire SOC simulé portant sur un incident de phishing ayant conduit à une chaîne `mshta.exe → PowerShell`, une communication sortante et un mécanisme de persistance via une clé Registry Run. J'ai reconstruit la chronologie, défini le périmètre confirmé, mappé les comportements avec MITRE ATT&CK, préparé le plan de réponse et de threat hunting, puis développé trois règles Sigma expérimentales. Le cas est explicitement présenté comme une simulation et non comme une expérience de production.
-
-## Next Step
-
-The next lab in this series focuses on **Windows endpoint compromise investigation using Windows Event Logs and Sysmon**, with deeper correlation, authentication analysis, persistence investigation, and host scoping.
