@@ -1,0 +1,27 @@
+title: PowerShell with Encoded Command and Hidden Window
+id: 4ef1fd87-4ac2-4c6f-83e5-173caed9a2d0
+status: experimental
+description: Detects PowerShell command lines containing both encoded-command and
+  hidden-window flags. NoProfile is treated as an additional signal rather than a
+  requirement.
+author: Zakariae Oulqaid
+date: 2026-08-10
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+  selection_required:
+    CommandLine|contains|all:
+    - -EncodedCommand
+    - -W Hidden
+  condition: selection_img and selection_required
+falsepositives:
+- Legitimate administration, deployment, or automation using encoded PowerShell with
+  hidden windows
+level: high
+tags:
+- attack.t1059.001

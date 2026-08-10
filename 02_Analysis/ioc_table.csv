@@ -1,0 +1,10 @@
+﻿Type,Value,Context,Evidence_Status
+IP,45.148.10[.]25,Outbound connection initiated by powershell.exe,Observed
+Domain,micros0ft-security[.]com,Lookalike domain in visible From address,Observed
+Domain,office365-authentication[.]top,Domain in phishing URL,Observed
+URL,hxxps://office365-authentication[.]top/login,URL contained in the simulated phishing message,Observed
+Email,support@micros0ft-security[.]com,Visible From address,Observed
+Email,notification@mailer-service[.]ru,Return-Path address,Observed
+Email,helpdesk.verify@outlook[.]com,Reply-To address,Observed
+File,Microsoft365_Update.html,Downloaded and opened attachment,Observed
+File,C:\Users\Public\update.ps1,PowerShell script created on the endpoint,Observed

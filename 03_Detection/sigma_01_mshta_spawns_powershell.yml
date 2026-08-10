@@ -1,0 +1,23 @@
+title: Suspicious PowerShell Spawned by MSHTA
+id: 6f38b605-1e9c-4db8-b3fb-e07ae88e27c4
+status: experimental
+description: Detects PowerShell or PowerShell Core spawned by mshta.exe. This behavior requires analyst validation and is not inherently malicious.
+author: Zakariae Oulqaid
+date: 2026-08-10
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith: '\mshta.exe'
+  selection_child:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  condition: selection_parent and selection_child
+falsepositives:
+  - Legitimate administrative or software activity where MSHTA launches PowerShell
+level: high
+tags:
+  - attack.t1218.005
+  - attack.t1059.001

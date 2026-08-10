@@ -1,0 +1,6 @@
+﻿Technique_ID,Technique,Tactic,Evidence_Status,Case_Evidence
+T1566.001,Phishing: Spearphishing Attachment,Initial Access,Probable,Malicious HTML attachment delivered by email
+T1204.002,User Execution: Malicious File,Execution,Observed,User opened Microsoft365_Update.html before process execution
+T1218.005,System Binary Proxy Execution: Mshta,Defense Evasion,Observed,mshta.exe executed immediately after the HTML attachment was opened
+T1059.001,Command and Scripting Interpreter: PowerShell,Execution,Observed,powershell.exe executed encoded/hidden command and update.ps1
+T1547.001,Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder,Persistence,Observed,HKCU Run key references PowerShell and update.ps1

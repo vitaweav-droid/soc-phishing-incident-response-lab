@@ -1,0 +1,12 @@
+﻿Time,Source,Event,Analyst_Assessment
+09:42:11,Email/SIEM,Phishing alert generated,Start of analyst-visible incident timeline
+09:43:02,Email,User opened the email,User interaction confirmed
+09:43:17,Email,Microsoft365_Update.html downloaded,Attachment retrieved
+09:43:26,Endpoint,Microsoft365_Update.html opened,Endpoint execution chain begins
+09:43:29,Endpoint,mshta.exe started,Suspicious signed-binary execution after HTML open
+09:43:31,Endpoint,mshta.exe spawned powershell.exe,High-signal parent-child process chain
+09:43:31,PowerShell,powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgA...,Hidden/encoded PowerShell execution; encoded payload is truncated in evidence
+09:43:35,Network,powershell.exe connected to 45.148.10[.]25:443,Suspicious outbound connection; destination port is 443
+09:44:02,Endpoint,Created C:\Users\Public\update.ps1,New script artifact created
+09:44:07,PowerShell,powershell.exe -ExecutionPolicy Bypass -File C:\Users\Public\update.ps1,Script executed with execution-policy bypass for this process
+09:44:15,Registry,HKCU\Software\Microsoft\Windows\CurrentVersion\Run set: WindowsUpdate = powershell.exe C:\Users\Public\update.ps1,Probable user-logon persistence

@@ -1,0 +1,26 @@
+title: PowerShell Referenced from Registry Run Key
+id: 5726d942-6c71-479c-b5b9-12a28c46dabb
+status: experimental
+description: Detects Registry Run key values that reference PowerShell or a PowerShell script. Requires registry-set telemetry and environment-specific tuning.
+author: Zakariae Oulqaid
+date: 2026-08-10
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains:
+      - '\Software\Microsoft\Windows\CurrentVersion\Run\'
+      - '\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+  selection_value:
+    Details|contains:
+      - 'powershell.exe'
+      - 'pwsh.exe'
+      - '.ps1'
+  condition: selection_key and selection_value
+falsepositives:
+  - Legitimate software or administrative logon scripts configured through Run or RunOnce keys
+level: high
+tags:
+  - attack.t1547.001
+  - attack.t1059.001

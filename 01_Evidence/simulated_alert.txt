@@ -1,0 +1,32 @@
+CASE: SOC-LAB-PHISH-001
+TYPE: Simulated SOC training case
+
+Alert time: 09:42:11
+Subject: URGENT - Mise a jour de votre compte Microsoft 365
+From: IT Support <support@micros0ft-security.com>
+Return-Path: notification@mailer-service.ru
+Reply-To: helpdesk.verify@outlook.com
+Authentication-Results:
+  SPF: fail
+  DKIM: none
+  DMARC: fail
+Attachment: Microsoft365_Update.html
+URL: hxxps://office365-authentication[.]top/login
+
+User activity:
+09:43:02 - Email opened
+09:43:17 - Attachment downloaded
+09:43:26 - Microsoft365_Update.html opened
+
+Endpoint telemetry:
+09:43:29 - mshta.exe started
+09:43:31 - powershell.exe started (Parent: mshta.exe)
+09:43:31 - CommandLine: powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgA...
+09:43:35 - powershell.exe connected to 45.148.10[.]25:443
+09:44:02 - File created: C:\Users\Public\update.ps1
+09:44:07 - Process: powershell.exe -ExecutionPolicy Bypass -File C:\Users\Public\update.ps1
+09:44:15 - Registry modification:
+  HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+  WindowsUpdate = powershell.exe C:\Users\Public\update.ps1
+
+NOTE: This evidence is synthetic and intentionally limited for portfolio/training use.
